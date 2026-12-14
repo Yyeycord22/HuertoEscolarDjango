@@ -1,0 +1,41 @@
+:root{--green:#245c43;--green-2:#347554;--ink:#1f3027;--muted:#718078;--paper:#f4f7f2;--line:#dfe8df;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:var(--green-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px max(5vw,20px);background:var(--white);border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem;font-weight:800;color:var(--green)}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.inline{display:inline;margin:0}
+.nav-button{border:0;background:none;color:var(--green-2);font:inherit;cursor:pointer}
+.container{width:min(980px,90vw);margin:48px auto;min-height:65vh}
+.hero,.auth-card,.form-card,.stat-card,.cultivo-card,.empty-state{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 8px 24px #183b2810}
+.hero{background:linear-gradient(125deg,#e7f1e8,#f8faf5);padding:44px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:8px 0 14px}
+h2{margin:12px 0 8px}
+.eyebrow{color:var(--green-2);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.muted,small{color:var(--muted)}
+.button{display:inline-block;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}
+.secondary{background:#edf2ed;color:var(--ink)}
+.danger{background:#a33f39;color:white}
+.full{width:100%;margin-top:8px}
+.stats,.cultivo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.stat-card strong{display:block;font-size:2rem;color:var(--green);margin-top:6px}
+.auth-card,.form-card{width:min(520px,100%);margin:28px auto}
+.auth-card h1,.form-card h1{font-size:2.2rem}
+form p{margin:16px 0}
+label{display:block;font-weight:650;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:#fff}
+.helptext{display:block;color:var(--muted);font-size:.82rem}
+.errorlist{color:#a33f39}
+.center{text-align:center;margin-top:18px}
+.notice{padding:12px 16px;margin-bottom:16px;border-radius:10px;background:#e5f2e8;color:var(--green)}
+.page-heading,.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#edf5ed;color:var(--green);font-size:.8rem;font-weight:700}
+.cultivo-card{padding:22px}
+.actions{justify-content:flex-start;margin-top:18px}
+.danger-link{color:#a33f39}
+.empty-state{text-align:center;margin-top:24px;padding:48px 24px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
+@media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column}.container{margin:28px auto}.hero{padding:28px}}

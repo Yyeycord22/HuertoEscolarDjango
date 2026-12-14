@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Guardar cultivo · Huerto escolar{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Registro personal</p>
+  <h1>{% if object %}Editar cultivo{% else %}Nuevo cultivo{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actions">
+      <button class="button primary" type="submit">Guardar</button>
+      <a class="button secondary" href="{% url 'cultivos:list' %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

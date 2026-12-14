@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Eliminar cultivo · Huerto escolar{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Confirmación</p>
+  <h1>Eliminar cultivo</h1>
+  <p>¿Seguro que deseas eliminar <strong>{{ object.nombre }}</strong>? Esta acción no se puede deshacer.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="button danger" type="submit">Sí, eliminar</button>
+      <a class="button secondary" href="{% url 'cultivos:list' %}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión · Huerto escolar{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">Bienvenido de nuevo</p>
+  <h1>Iniciar sesión</h1>
+  <p class="muted">Ingresa para consultar tus cultivos personales.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button primary full" type="submit">Entrar a mi huerto</button>
+  </form>
+  <p class="muted center">¿No tienes cuenta? <a href="{% url 'cultivos:registro' %}">Regístrate</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Mis cultivos · Huerto escolar{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Mi colección privada</p><h1>Mis cultivos</h1></div>
+  <a class="button primary" href="{% url 'cultivos:create' %}">+ Nuevo cultivo</a>
+</div>
+{% if cultivos %}
+  <div class="cultivo-grid">
+    {% for cultivo in cultivos %}
+      <article class="cultivo-card">
+        <span class="pill">{{ cultivo.tipo }}</span>
+        <h2>{{ cultivo.nombre }}</h2>
+        <p class="muted">Siembra: {{ cultivo.fecha_siembra|date:"d/m/Y" }}</p>
+        {% if cultivo.observaciones %}<p>{{ cultivo.observaciones }}</p>{% endif %}
+        <div class="actions">
+          <a href="{% url 'cultivos:update' cultivo.pk %}">Editar</a>
+          <a class="danger-link" href="{% url 'cultivos:delete' cultivo.pk %}">Eliminar</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="empty-state"><h2>Aún no tienes cultivos</h2><p>Registra tu primer cultivo para comenzar.</p><a class="button primary" href="{% url 'cultivos:create' %}">Crear cultivo</a></section>
+{% endif %}
+{% endblock %}

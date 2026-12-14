@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Panel · Huerto escolar{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Tu espacio de cultivo</p>
+  <h1>Hola, {{ user.username }}</h1>
+  <p>Organiza tus siembras y mantén tus registros privados.</p>
+  <a class="button primary" href="{% url 'cultivos:create' %}">+ Registrar cultivo</a>
+</section>
+<section class="stats">
+  <article class="stat-card"><span class="muted">Mis cultivos registrados</span><strong>{{ total_cultivos }}</strong></article>
+  <article class="stat-card"><span class="muted">Privacidad</span><strong>Activa</strong><small>Solo tú puedes ver tus datos.</small></article>
+</section>
+{% endblock %}

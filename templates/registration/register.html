@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta · Huerto escolar{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">Únete al huerto</p>
+  <h1>Crear cuenta</h1>
+  <p class="muted">Cada cuenta tiene su propio espacio privado.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button primary full" type="submit">Crear mi cuenta</button>
+  </form>
+  <p class="muted center">¿Ya tienes cuenta? <a href="{% url 'cultivos:login' %}">Inicia sesión</a></p>
+</section>
+{% endblock %}
